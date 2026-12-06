@@ -46,14 +46,14 @@ async function main() {
   scene.add(model.group);
   const human = new HumanChest();
   human.group.position.copy(LAYOUT.human);
-  human.group.lookAt(0.05, LAYOUT.human.y, -0.12);
+  human.group.lookAt(0.05, LAYOUT.human.y, -0.2);
   human.group.visible = false;
   lab.humanStand.visible = false;
   scene.add(human.group);
 
   const panel = new Panel({ width: 0.8, height: 1.0, px: 1400 });
   panel.mesh.position.copy(LAYOUT.panel);
-  panel.mesh.lookAt(0.05, 1.6, -0.12); // يواجه عين المتعلم عند الطاولة
+  panel.mesh.lookAt(0.05, 1.6, -0.2); // يواجه عين المتعلم عند الطاولة
   scene.add(panel.mesh);
 
   const input = new Input(renderer, camera, scene, loco);

@@ -8,9 +8,10 @@ export const EYE_HEIGHT = 1.6;
 /** نقاط الوقوف: الموضع على الأرض، والنقطة التي ينظر إليها الواقف */
 export const STANDS = {
   // عند باب المختبر قبل البدء
-  entry: { pos: new THREE.Vector3(0.25, 0, 1.55), look: new THREE.Vector3(0.1, 1.25, -0.8) },
+  // لوحة كل محطة قريبة من الواقف فيها (panel: الموضع، والنص يواجه العين)
+  entry: { pos: new THREE.Vector3(0.25, 0, 1.55), look: new THREE.Vector3(0.1, 1.25, -0.8), panel: new THREE.Vector3(0.38, 1.45, 0.85) },
   // أمام طاولة الجزيرة: النموذج أمامك، واللوحة يمينك، وصدر الإنسان يسارك، والسبورة خلف الطاولة
-  bench: { pos: new THREE.Vector3(0.05, 0, -0.15), look: new THREE.Vector3(-0.02, 1.42, -0.8) }, // نظر مائل ~15° يجمع الطاولة والسبورة
+  bench: { pos: new THREE.Vector3(0.05, 0, -0.15), panel: new THREE.Vector3(0.42, 1.34, -0.92), look: new THREE.Vector3(-0.02, 1.42, -0.8) }, // نظر مائل ~15° يجمع الطاولة والسبورة
 };
 
 const WALK_SPEED = 1.2; // م/ث
@@ -139,10 +140,24 @@ export class Locomotion {
   }
 
   // ---------- المحطات ----------
+  /** اللوحة تنتقل مع المتعلم إلى محطته وتواجه عينه */
+  attachPanel(mesh) {
+    this.panelMesh = mesh;
+  }
+
+  movePanel(name) {
+    const s = STANDS[name];
+    if (!this.panelMesh || !s.panel) return;
+    this.panelMesh.position.copy(s.panel);
+    this.panelMesh.lookAt(s.pos.x, EYE_HEIGHT, s.pos.z);
+    this.panelMesh.visible = true;
+  }
+
   /** وضع فوري بدون مشي (بداية التجربة) */
   place(name) {
     const s = STANDS[name];
     this.station = name;
+    this.movePanel(name);
     this.rig.position.copy(s.pos);
     const eye = s.pos.clone().setY(EYE_HEIGHT);
     const { yaw, pitch } = yawPitchTo(eye, s.look);
@@ -159,9 +174,11 @@ export class Locomotion {
       await this.fadeTo(1);
       this.station = name;
       this.placeXR();
+      this.movePanel(name);
       await this.fadeTo(0);
       return;
     }
+    if (this.panelMesh) this.panelMesh.visible = false; // لا لوحة معلقة في الطريق أثناء المشي
     const from = this.rig.position.clone();
     const to = s.pos.clone();
     const dist = from.distanceTo(to);
@@ -223,6 +240,7 @@ export class Locomotion {
       if (k >= 1) {
         this.walk = null;
         this.bob = 0;
+        this.movePanel(this.station);
         w.resolve();
       }
     }

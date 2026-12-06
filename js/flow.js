@@ -113,6 +113,7 @@ export class Flow {
 
   // ---------- التشغيل ----------
   async run(startScene = 1) {
+    this.lab.screen.set('المختبر العلمي التطبيقي الغامر', this.pkg.project.title);
     const start = await this.ask(
       {
         header: 'تحدي الأمد · مختبر العلوم الغامر',

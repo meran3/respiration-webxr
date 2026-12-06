@@ -14,7 +14,6 @@ const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, rough
 export const LAYOUT = {
   tableTop: 0.9,
   model: new THREE.Vector3(-0.2, 0.9, -0.9),
-  panel: new THREE.Vector3(0.42, 1.34, -0.92),
   human: new THREE.Vector3(-0.62, 0.94, -1.05),
   screen: new THREE.Vector3(0, 2.05, -4.367),
   teacher: new THREE.Vector3(-1.7, 0, -3.6), // بجانب السبورة كما يقف المعلم في الصف

@@ -38,7 +38,6 @@ async function main() {
   const camera = new THREE.PerspectiveCamera(window.innerWidth < window.innerHeight ? 78 : 60, window.innerWidth / window.innerHeight, 0.02, 50);
   // حركة كإنسان: التفات من نقطة ثابتة ونقاط وقوف بارتفاع العين (انظري CLAUDE.md)
   const loco = new Locomotion(renderer, camera, scene);
-  loco.place('entry');
 
   const lab = new Lab(scene, renderer);
   const model = new ChestModel();
@@ -52,9 +51,9 @@ async function main() {
   scene.add(human.group);
 
   const panel = new Panel({ width: 0.66, height: 0.78, px: 1400 });
-  panel.mesh.position.copy(LAYOUT.panel);
-  panel.mesh.lookAt(LAYOUT.eye); // يواجه عين المتعلم عند الطاولة
   scene.add(panel.mesh);
+  loco.attachPanel(panel.mesh);
+  loco.place('entry'); // اللوحة قريبة من المتعلم عند الباب، وتنتقل معه إلى الطاولة
 
   const input = new Input(renderer, camera, scene, loco);
   const pHandler = panelHandler(panel);

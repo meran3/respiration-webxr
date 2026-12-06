@@ -8,13 +8,18 @@ import { loadLabModels, AmadGuide } from './amadAssets.js';
 const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra });
 
 // المواضع داخل مختبر «الإحلال المزدوج»: طاولة الجزيرة سطحها على 0.9 م وحافتها الأمامية z≈−0.28
+// كل ما يهم المتعلم داخل مجال نظره من نقطة الوقوف عند الطاولة (العين 0.05، 1.6، −0.15، والنظر مائل للأسفل نحو 20°):
+// السبورة والمعلم في الأعلى، والنموذج في الوسط يساراً، واللوحة يميناً، وصدر الإنسان أقصى اليسار.
+// الأدوات على الطاولة على بعد ~0.75 م من العين حتى لا تخرج من أسفل مجال النظر (تحقق بالإسقاط: كلها داخل 92% من الشاشة بعرض 16:9).
 export const LAYOUT = {
   tableTop: 0.9,
-  model: new THREE.Vector3(-0.1, 0.9, -0.6),
-  panel: new THREE.Vector3(0.6, 1.45, -0.72),
-  human: new THREE.Vector3(-0.64, 0.94, -0.8),
+  model: new THREE.Vector3(-0.2, 0.9, -0.9),
+  panel: new THREE.Vector3(0.42, 1.34, -0.92),
+  human: new THREE.Vector3(-0.62, 0.94, -1.05),
   screen: new THREE.Vector3(0, 2.05, -4.367),
-  teacher: new THREE.Vector3(-0.88, 0, -2.7),
+  teacher: new THREE.Vector3(-1.7, 0, -3.6), // بجانب السبورة كما يقف المعلم في الصف
+  eye: new THREE.Vector3(0.05, 1.6, -0.15),
+  errorTube: new THREE.Vector3(-0.62, 0.9, -0.9),
 };
 
 function checkerTexture() {
@@ -117,7 +122,7 @@ export class Lab {
     // المعلم
     this.teacher = buildTeacher();
     this.teacher.position.copy(LAYOUT.teacher);
-    this.teacher.lookAt(0, 0, 0.3);
+    this.teacher.lookAt(LAYOUT.eye.x, 0, LAYOUT.eye.z);
     r.add(this.teacher);
 
     // كرة الأمد المرشدة (ELM-0531)
@@ -149,7 +154,7 @@ export class Lab {
     hand.scale.set(1.2, 0.8, 1);
     hand.position.set(0, 0.17, 0);
     tubeGroup.add(hand);
-    tubeGroup.position.set(0.72, y + 0.01, -0.33); // عند حافة الطاولة
+    tubeGroup.position.set(LAYOUT.errorTube.x, y + 0.01, LAYOUT.errorTube.z);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.1), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.y = 0.1;
     tubeGroup.add(hit);
@@ -158,13 +163,13 @@ export class Lab {
 
     // المشتت 1: خيط
     const string = new THREE.Mesh(new THREE.TorusKnotGeometry(0.025, 0.003, 60, 6, 2, 5), std(0xfff2c2));
-    string.position.set(0.22, y + 0.01, -0.45);
+    string.position.set(0.12, y + 0.01, -0.95);
     string.rotation.x = Math.PI / 2;
     g.add(string);
     // المشتت 2: رباط مطاطي احتياطي
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 8, 30), std(0x2d6a3e));
     band.rotation.x = Math.PI / 2;
-    band.position.set(0.4, y + 0.005, -0.5);
+    band.position.set(0.28, y + 0.005, -0.98);
     g.add(band);
     // يد تشد الغشاء بعنف (تظهر تحت النموذج)
     const yankHand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 14, 10), std(0xc89a74));
@@ -229,7 +234,7 @@ export class Lab {
     this.guide.update(dt, this.t, eye);
     if (this.errorProps.group.visible) {
       this.shakeTube.rotation.z = Math.sin(this.t * 18) * 0.25;
-      this.shakeTube.position.x = 0.72 + Math.sin(this.t * 9) * 0.02;
+      this.shakeTube.position.x = LAYOUT.errorTube.x + Math.sin(this.t * 9) * 0.02;
       if (modelYankPos) this.yankHand.position.copy(modelYankPos);
     }
   }

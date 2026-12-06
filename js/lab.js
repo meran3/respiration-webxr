@@ -19,10 +19,11 @@ export const LAYOUT = {
   teacher: new THREE.Vector3(-1.7, 0, -3.6), // بجانب السبورة كما يقف المعلم في الصف
   eye: new THREE.Vector3(0.05, 1.6, -0.15),
   // مشهد «خطآن في المحطة»: النموذج والأنبوب ينتقلان إلى الجهة البعيدة من الطاولة حيث يقف الطالبان
-  modelError: new THREE.Vector3(-0.2, 0.9 + CONFIG.MODEL_RAISE, -1.22),
-  errorTube: new THREE.Vector3(0.42, 0.9, -1.3),
-  yanker: new THREE.Vector3(-0.06, 0, -1.86),
-  shaker: new THREE.Vector3(0.58, 0, -1.86),
+  // كلهم يسار اللوحة حتى لا تغطيهم، والنموذج بجانب الطالب الأول لا أمامه
+  modelError: new THREE.Vector3(-0.92, 0.9 + CONFIG.MODEL_RAISE, -1.4),
+  errorTube: new THREE.Vector3(-0.3, 0.9, -1.38),
+  yanker: new THREE.Vector3(-0.62, 0, -1.86),
+  shaker: new THREE.Vector3(-0.12, 0, -1.86),
 };
 
 function checkerTexture() {
@@ -167,13 +168,13 @@ export class Lab {
 
     // المشتت 1: خيط
     const string = new THREE.Mesh(new THREE.TorusKnotGeometry(0.025, 0.003, 60, 6, 2, 5), std(0xfff2c2));
-    string.position.set(0.12, y + 0.01, -1.05);
+    string.position.set(-0.05, y + 0.01, -1.05);
     string.rotation.x = Math.PI / 2;
     g.add(string);
     // المشتت 2: رباط مطاطي احتياطي
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 8, 30), std(0x2d6a3e));
     band.rotation.x = Math.PI / 2;
-    band.position.set(0.8, y + 0.005, -1.1);
+    band.position.set(-0.55, y + 0.005, -1.0);
     g.add(band);
     // يد تشد الغشاء بعنف (تظهر تحت النموذج)
     const yankHand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 14, 10), std(0xc89a74));

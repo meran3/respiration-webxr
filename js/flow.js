@@ -85,7 +85,7 @@ export class Flow {
     if (where === 'model') t.copy(this.model.worldAnchor('balloons')).add(new THREE.Vector3(0, 0.35, 0.05));
     else if (where === 'human') t.copy(LAYOUT.human).add(new THREE.Vector3(0.25, 0.85, 0.1));
     else if (where === 'teacher') t.copy(LAYOUT.teacher).add(new THREE.Vector3(0.35, 2.0, 0.2));
-    else if (where === 'table') t.set(0.35, LAYOUT.tableTop + 0.35, -0.6);
+    else if (where === 'table') t.set(-0.4, 1.8, -1.55); // فوق الطاولة البعيدة، لا أمام وجه المتعلم
     else t.copy(LAYOUT.screen).add(new THREE.Vector3(1.4, 0.6, 0.3));
   }
 

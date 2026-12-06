@@ -1,0 +1,2038 @@
+{
+  "standard": "nasij-xr-package/v1",
+  "generated_at": "2026-11-20T06:37:50.519Z",
+  "project": {
+    "id": "b2015a21-4656-5589-ab1e-afc071563484",
+    "title": "عملية التنفس",
+    "section": "F",
+    "languages": [
+      "العربية"
+    ],
+    "devices": "Meta Quest 3 / PICO 4 + الويب (WebXR)",
+    "experience_type": "واقع افتراضي غامر"
+  },
+  "outcomes": [
+    {
+      "id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+      "code": "LO-1",
+      "text": "أن يستعمل الطالب نموذج الصدر ويلاحظ امتلاء البالونات وتفريغها ومستوى الماء عند تحريك الغشاء والجوانب"
+    },
+    {
+      "id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+      "code": "LO-2",
+      "text": "أن يفسر الطالب الشهيق والزفير بحركة الحجاب الحاجز والأضلاع وتغير حجم التجويف الصدري وضغط الهواء"
+    },
+    {
+      "id": "cb76b7a4-af27-44c9-ae7a-30c1d8aa1ea1",
+      "code": "LO-3",
+      "text": "أن يلتزم الطالب بالتعامل اللطيف الآمن مع النموذج والأنبوب الزجاجي"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "32e3cfb4-fc8e-4f33-ae45-1cf6f89fdc79",
+      "index": 1,
+      "title": "التهيئة: تتنفس شئت أم أبيت",
+      "purpose": "baseline",
+      "priority": 1,
+      "teaching_method": "TM-01",
+      "objective_outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+      "environment": {
+        "asset_id": "59488838-b5f2-4e1b-81d7-b7c79a4ece76",
+        "code": "ENV-001",
+        "zone": "طاولة نموذج الصدر",
+        "state": "هادئ قبل الحصة",
+        "delta": "طاولة النموذج مرتبة والبالونات فارغة"
+      },
+      "estimated_seconds": 92,
+      "review_status": "draft",
+      "shots": [
+        {
+          "id": "ab62cf35-5c89-412d-b9fc-018189fa3fec",
+          "index": 1,
+          "start_seconds": 0,
+          "duration_seconds": 32,
+          "title": "تتنفس شئت أم أبيت",
+          "happening": "يقف المعلم بجانب طاولة النموذج، ويحبس أنفاسه لحظة ثم يتنفس بعمق، وخلفه شاشة تعرض صدراً يرتفع وينخفض. ثم تتوقف عند قارورة بلاستيكية فيها بالونان صغيران وغشاء مطاطي في قاعها.",
+          "voice": "أهلاً بك في مختبر العلوم. جرّب أن تحبس أنفاسك: بعد قليل يأمرك جسمك بالتنفس رغماً عنك. لكن ما الذي يدخل الهواء إلى رئتيك ويخرجه؟ سؤالنا اليوم: كيف تحدث عملية التنفس؟",
+          "speaker": {
+            "kind": "character",
+            "asset_id": "81d6ecd2-e666-4f8e-a7fd-a0a385a1fc34",
+            "code": "CHR-011"
+          },
+          "interaction_pattern": "IP-01",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "كيف تحدث عملية التنفس؟",
+          "options": [],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": []
+        },
+        {
+          "id": "5093a297-d9b6-4ef4-91ab-56b4240652d7",
+          "index": 2,
+          "start_seconds": 32,
+          "duration_seconds": 26,
+          "title": "خطآن في المحطة",
+          "happening": "تحوم الكرة المرشدة فوق الطاولة: طالب يشد الغشاء المطاطي بعنف حتى يكاد يتمزق، وطالب آخر يهز الأنبوب الزجاجي فيه الماء الملون فوق حافة الطاولة. وعلى الطاولة أيضاً الخيط والرباط المطاطي الاحتياطي.",
+          "voice": "قبل أن تبدأ: في هذه المحطة خطآن في السلامة. ابحث عنهما وأشّر على كل منهما.",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-03",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "اكتشف خطأين",
+          "options": [],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [
+            "0898ff28-b7f7-42a6-b35b-ae32348d65db"
+          ],
+          "director_note": "هدفان: شد الغشاء بعنف بدل اللطف الذي تطلبه الخطوات، وهز الأنبوب الزجاجي عند حافة الطاولة (الكراسة ص 15 وص 55). المشتتات: الخيط، الرباط الاحتياطي. تلميحة بعد 6 ثوانٍ.",
+          "track": [
+            {
+              "item_id": "974fbc3b-94b6-4bb0-b131-6eb5dc36fc28",
+              "label": "اكتشاف خطأي السلامة قبل البدء",
+              "method": "AM-03",
+              "max": 20,
+              "critical": true,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "42fadd5a-15a3-4e9c-8c03-b0b3f61cd530",
+          "index": 3,
+          "start_seconds": 58,
+          "duration_seconds": 34,
+          "title": "سؤال البداية",
+          "happening": "تتوقف الكرة المرشدة عند صدر إنسان شفاف يظهر فيه الحجاب الحاجز تحت الرئتين، ولوحة الاختيار بأربعة خيارات.",
+          "voice": "قبل أن تجرّب: ماذا يحدث لعضلة الحجاب الحاجز في أثناء الشهيق؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "الحجاب الحاجز في الشهيق",
+          "options": [
+            {
+              "id": "o1_3_1",
+              "text": "تنبسط وترتفع إلى أعلى",
+              "value": 0,
+              "feedback": "ستختبر ذلك بنفسك بعد قليل.",
+              "error_code": "E-M2-BR-02",
+              "harmful": false
+            },
+            {
+              "id": "o1_3_2",
+              "text": "تنقبض وتتحرك إلى أسفل",
+              "value": 1,
+              "feedback": "إجابتك ستُختبر بالتجربة بعد قليل.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o1_3_3",
+              "text": "لا تتحرك، فالرئتان تعملان وحدهما",
+              "value": 0,
+              "feedback": "ستختبر ذلك بنفسك بعد قليل.",
+              "error_code": "E-M2-BR-01",
+              "harmful": false
+            },
+            {
+              "id": "o1_3_4",
+              "text": "تختفي",
+              "value": 0,
+              "feedback": "ستختبر ذلك بنفسك بعد قليل.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "قبلي يُسجَّل بلا خصم؛ يتكرر بعدياً في الرحلة الأخيرة.",
+          "track": [
+            {
+              "item_id": "0788b598-92a6-43af-bcbd-f0f0ce01eb26",
+              "label": "القبلي: دور الحجاب الحاجز في الشهيق",
+              "method": "AM-12",
+              "max": 10,
+              "critical": false,
+              "recorded_only": true,
+              "time_target_seconds": null
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "974fbc3b-94b6-4bb0-b131-6eb5dc36fc28",
+          "shot_id": "5093a297-d9b6-4ef4-91ab-56b4240652d7",
+          "outcome_id": "cb76b7a4-af27-44c9-ae7a-30c1d8aa1ea1",
+          "method": "AM-03",
+          "label": "اكتشاف خطأي السلامة قبل البدء",
+          "weight": 2,
+          "critical": true,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "0788b598-92a6-43af-bcbd-f0f0ce01eb26",
+          "shot_id": "42fadd5a-15a3-4e9c-8c03-b0b3f61cd530",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-12",
+          "label": "القبلي: دور الحجاب الحاجز في الشهيق",
+          "weight": 1,
+          "critical": false,
+          "recorded_only": true,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        }
+      ]
+    },
+    {
+      "id": "7ffacaf1-052c-4e95-a82c-1892e526f193",
+      "index": 2,
+      "title": "خطّط لرصدك",
+      "purpose": "formative",
+      "priority": 2,
+      "teaching_method": "TM-13",
+      "objective_outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+      "environment": {
+        "asset_id": "59488838-b5f2-4e1b-81d7-b7c79a4ece76",
+        "code": "ENV-001",
+        "zone": "طاولة نموذج الصدر",
+        "state": "أثناء التجربة",
+        "delta": "لوحة التخطيط بجانب النموذج وأنبوب الماء الملون"
+      },
+      "estimated_seconds": 94,
+      "review_status": "draft",
+      "shots": [
+        {
+          "id": "c8bf4558-6be1-4571-a4ff-8171cad5ab63",
+          "index": 1,
+          "start_seconds": 0,
+          "duration_seconds": 30,
+          "title": "أدوات التجربة",
+          "happening": "يقلّب الطالب أجزاء النموذج فتظهر بطاقة اسم كل منها: قارورة بلاستيكية، وسدادة ذات ثقبين، وأنبوب على شكل حرف Y، وبالونات، وخيط، وأنبوب زجاجي فيه ماء ملون، وغشاء مطاطي، ورباط مطاطي.",
+          "voice": "هذا نموذج صدر الإنسان كما في كراسة التجارب العملية. افحص كل جزء قبل أن تبدأ.",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-04",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "قارورة · سدادة · أنبوب Y · بالونات · غشاء مطاطي · أنبوب ماء ملون",
+          "options": [],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "لا يتقدم الطالب قبل فحص أجزاء النموذج (الكراسة ص 55).",
+          "track": []
+        },
+        {
+          "id": "fb7ef894-7e67-4b04-acf4-0f4e3e421fce",
+          "index": 2,
+          "start_seconds": 30,
+          "duration_seconds": 32,
+          "title": "كيف تختبر دور الغشاء؟",
+          "happening": "لوحة تصميم عليها النموذج وأربعة خيارات لطريقة العمل.",
+          "voice": "تريد أن تعرف كيف يؤثر الحجاب الحاجز في الرئتين. كيف تستعمل النموذج؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "سحب ↔ دفع",
+          "options": [
+            {
+              "id": "o2_2_1",
+              "text": "أنفخ البالونات بفمي",
+              "value": 0,
+              "feedback": "راجع خطة التجربة.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o2_2_2",
+              "text": "أنزع البالونات وأنظر إليها",
+              "value": 0,
+              "feedback": "راجع خطة التجربة.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o2_2_3",
+              "text": "أهز القارورة",
+              "value": 0,
+              "feedback": "راجع خطة التجربة.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o2_2_4",
+              "text": "أسحب الغشاء بلطف ثم أدفعه، وألاحظ البالونات ومستوى الماء في الأنبوب في كل مرة",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": [
+            {
+              "item_id": "b0757779-cf43-46d4-9162-d5576908e3c0",
+              "label": "تخطيط استعمال النموذج",
+              "method": "AM-04",
+              "max": 20,
+              "critical": true,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "7af8c112-5363-4e87-b1de-a8f9674c14d6",
+          "index": 3,
+          "start_seconds": 62,
+          "duration_seconds": 32,
+          "title": "فرضيتك",
+          "happening": "لوحة الفرضية عائمة، وفوقها النموذج والغشاء المطاطي مسطح.",
+          "voice": "كوّن فرضيتك: إذا سحبت الغشاء المطاطي إلى أسفل، فماذا سيحدث للبالونات داخل القارورة؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "توقعك قبل التجربة",
+          "options": [
+            {
+              "id": "o2_3_1",
+              "text": "تنتفخ بالهواء",
+              "value": 1,
+              "feedback": "فرضية قابلة للاختبار.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o2_3_2",
+              "text": "تفرغ من الهواء",
+              "value": 0,
+              "feedback": "ستختبر ذلك بنفسك بعد قليل.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o2_3_3",
+              "text": "لا يحدث لها شيء",
+              "value": 0,
+              "feedback": "ستختبر ذلك بنفسك بعد قليل.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o2_3_4",
+              "text": "تنفجر",
+              "value": 0,
+              "feedback": "ستختبر ذلك بنفسك بعد قليل.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "فرضية تُسجَّل في مقياس وتُستعاد في الاستنتاج.",
+          "track": [
+            {
+              "item_id": "cd08acb8-be74-43c0-a689-e4acad55b4c8",
+              "label": "صياغة الفرضية واختيارها",
+              "method": "AM-04",
+              "max": 10,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "b0757779-cf43-46d4-9162-d5576908e3c0",
+          "shot_id": "fb7ef894-7e67-4b04-acf4-0f4e3e421fce",
+          "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+          "method": "AM-04",
+          "label": "تخطيط استعمال النموذج",
+          "weight": 2,
+          "critical": true,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "cd08acb8-be74-43c0-a689-e4acad55b4c8",
+          "shot_id": "7af8c112-5363-4e87-b1de-a8f9674c14d6",
+          "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+          "method": "AM-04",
+          "label": "صياغة الفرضية واختيارها",
+          "weight": 1,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        }
+      ]
+    },
+    {
+      "id": "35b2e1ab-8374-4795-82d7-c01e22a4e03b",
+      "index": 3,
+      "title": "التجربة: ماذا يفعل الحجاب الحاجز؟",
+      "purpose": "formative",
+      "priority": 1,
+      "teaching_method": "TM-07",
+      "objective_outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+      "environment": {
+        "asset_id": "59488838-b5f2-4e1b-81d7-b7c79a4ece76",
+        "code": "ENV-001",
+        "zone": "طاولة نموذج الصدر",
+        "state": "أثناء التجربة",
+        "delta": "الغشاء يُسحب ويُدفع والبالونات تمتلئ وتفرغ"
+      },
+      "estimated_seconds": 166,
+      "review_status": "draft",
+      "shots": [
+        {
+          "id": "7983e2f0-d46d-4e78-86fa-cc9a007e3158",
+          "index": 1,
+          "start_seconds": 0,
+          "duration_seconds": 34,
+          "title": "رتّب خطوات التجربة",
+          "happening": "بطاقات أربع مبعثرة فوق الطاولة: أدفع الغشاء المطاطي بلطف ثم أسحبه وألاحظ مستوى الماء في الأنبوب؛ أطابق أجزاء النموذج بأجزاء صدر الإنسان؛ أقارن حركة الغشاء بحركة الحجاب الحاجز؛ أضغط جوانب القارورة بلطف ثم أتركها وأقارنها بحركة جدار الصدر.",
+          "voice": "رتّب خطوات التجربة كما وردت في كراسة التجارب العملية.",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-06",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "الغشاء والماء ← المطابقة ← الحجاب الحاجز ← جدار الصدر",
+          "options": [],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [
+            "501839fb-ae0f-4a6b-bc21-0cc491ad4dae"
+          ],
+          "director_note": "الترتيب الصحيح كما في المصدر؛ خطأ واحد يعيد البطاقات مع تلميح.",
+          "track": [
+            {
+              "item_id": "7cf4c421-4db6-4252-b1bc-c421ed06557a",
+              "label": "ترتيب خطوات التجربة",
+              "method": "AM-02",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "72be5c1e-b157-47c1-826d-f85df28e3b22",
+          "index": 2,
+          "start_seconds": 34,
+          "duration_seconds": 44,
+          "title": "اسحب الغشاء",
+          "happening": "يسحب الطالب الغشاء المطاطي بلطف إلى أسفل، فتنتفخ البالونات داخل القارورة، ويتغير مستوى الماء الملون في جانبي الأنبوب. ثم يدفعه إلى أعلى فتفرغ البالونات ويعود الماء.",
+          "voice": "سحبت الغشاء ثم دفعته. ماذا حدث للبالونات في كل مرة؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-04",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "سحب ↔ دفع",
+          "options": [
+            {
+              "id": "o3_2_1",
+              "text": "امتلأت عند الدفع وفرغت عند السحب",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": "E-M2-BR-02",
+              "harmful": false
+            },
+            {
+              "id": "o3_2_2",
+              "text": "امتلأت عند السحب إلى أسفل وفرغت عند الدفع إلى أعلى",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_2_3",
+              "text": "لم تتغير في الحالتين",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_2_4",
+              "text": "فرغت في الحالتين",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "اتجاه حركة الماء في الأنبوب يُعرض وفق الجدول 1 (ص 56)، ومقدار ارتفاعه تمثيلي يحتاج مراجعة علمية.",
+          "track": [
+            {
+              "item_id": "4be3d676-a7c5-470e-b228-d0e8395ebfa3",
+              "label": "ملاحظة أثر حركة الغشاء",
+              "method": "AM-01",
+              "max": 20,
+              "critical": true,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "57556c71-8db0-4245-b1bb-6709874eb5bf",
+          "index": 3,
+          "start_seconds": 78,
+          "duration_seconds": 44,
+          "title": "طابق الأجزاء",
+          "happening": "يسحب الطالب بطاقات أجزاء الصدر إلى أجزاء النموذج: البالونات ← الرئتان، الغشاء المطاطي ← الحجاب الحاجز، أنبوب Y ← القصبة الهوائية، الهواء داخل القارورة ← التجويف الصدري، جوانب القارورة ← الأضلاع وجدار الصدر.",
+          "voice": "طابقت أجزاء النموذج بأجزاء صدرك. ماذا يمثل الغشاء المطاطي؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-06",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "النموذج ↔ الصدر",
+          "options": [
+            {
+              "id": "o3_3_1",
+              "text": "الرئتين",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_3_2",
+              "text": "القصبة الهوائية",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_3_3",
+              "text": "الحجاب الحاجز",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_3_4",
+              "text": "الأضلاع",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "مطابقة الجدول 2 وفق الشكلين 1 و2 في الكراسة (ص 55–57).",
+          "track": [
+            {
+              "item_id": "f82543c6-8974-47cf-a21e-52e557b727e2",
+              "label": "مطابقة أجزاء النموذج",
+              "method": "AM-01",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "2c464ec3-e33b-49ed-a91a-8d14089e9772",
+          "index": 4,
+          "start_seconds": 122,
+          "duration_seconds": 44,
+          "title": "اضغط جوانب القارورة",
+          "happening": "يضغط الطالب جوانب القارورة بلطف من أسفل فتفرغ البالونات، ثم يتركها ببطء فتعود القارورة إلى شكلها وتمتلئ البالونات. الشاشة تعرض جدار الصدر يتحرك إلى الخارج والأضلاع إلى أعلى.",
+          "voice": "ضغطت الجوانب ثم تركتها. متى امتلأت البالونات، وماذا يقابل ذلك في صدرك؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-04",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "ضغط ← ترك",
+          "options": [
+            {
+              "id": "o3_4_1",
+              "text": "امتلأت عند الضغط، كالزفير",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_4_2",
+              "text": "لم تتأثر",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_4_3",
+              "text": "امتلأت عند الضغط والترك معاً",
+              "value": 0,
+              "feedback": "راجع ما لاحظته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o3_4_4",
+              "text": "امتلأت عند الترك حين كبر الحيز داخل القارورة، كما يكبر التجويف الصدري في الشهيق",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "الجزء د والجدول 4 من الكراسة (ص 56–57).",
+          "track": [
+            {
+              "item_id": "58e415f7-2183-46f6-a947-c68cbe19ba30",
+              "label": "ملاحظة حركة جدار الصدر",
+              "method": "AM-01",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "7cf4c421-4db6-4252-b1bc-c421ed06557a",
+          "shot_id": "7983e2f0-d46d-4e78-86fa-cc9a007e3158",
+          "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+          "method": "AM-02",
+          "label": "ترتيب خطوات التجربة",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "4be3d676-a7c5-470e-b228-d0e8395ebfa3",
+          "shot_id": "72be5c1e-b157-47c1-826d-f85df28e3b22",
+          "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+          "method": "AM-01",
+          "label": "ملاحظة أثر حركة الغشاء",
+          "weight": 2,
+          "critical": true,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "f82543c6-8974-47cf-a21e-52e557b727e2",
+          "shot_id": "57556c71-8db0-4245-b1bb-6709874eb5bf",
+          "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+          "method": "AM-01",
+          "label": "مطابقة أجزاء النموذج",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "58e415f7-2183-46f6-a947-c68cbe19ba30",
+          "shot_id": "2c464ec3-e33b-49ed-a91a-8d14089e9772",
+          "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+          "method": "AM-01",
+          "label": "ملاحظة حركة جدار الصدر",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        }
+      ]
+    },
+    {
+      "id": "47ab0457-8c7f-4498-8159-b2d0f070b28c",
+      "index": 4,
+      "title": "الاستنتاج: الشهيق والزفير",
+      "purpose": "formative",
+      "priority": 1,
+      "teaching_method": "TM-05",
+      "objective_outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+      "environment": {
+        "asset_id": "59488838-b5f2-4e1b-81d7-b7c79a4ece76",
+        "code": "ENV-001",
+        "zone": "طاولة نموذج الصدر",
+        "state": "بعد التجربة",
+        "delta": "الجداول 1–4 مكتملة وصدر الإنسان على الشاشة"
+      },
+      "estimated_seconds": 114,
+      "review_status": "draft",
+      "shots": [
+        {
+          "id": "0569d95a-0629-4715-a2a3-ee3e39b72ae2",
+          "index": 1,
+          "start_seconds": 0,
+          "duration_seconds": 38,
+          "title": "قارن بفرضيتك",
+          "happening": "لوحة البيانات تعرض الجدولين 1 و3: الغشاء مسحوب إلى أسفل ← بالونات ممتلئة، ومندفع إلى أعلى ← بالونات فارغة، وتُستعاد فرضية الطالب بجانبها.",
+          "voice": "قارن نتيجتك بفرضيتك: هل انتفخت البالونات حين سحبت الغشاء كما توقعت؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "قارن بفرضيتك · توقعك ↔ نتيجتك",
+          "options": [
+            {
+              "id": "o4_1_1",
+              "text": "نعم إن توقعت أنها تنتفخ، فقد امتلأت بالهواء عند السحب",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o4_1_2",
+              "text": "فرغت عند السحب",
+              "value": 0,
+              "feedback": "راجع نتائجك.",
+              "error_code": "E-M2-BR-02",
+              "harmful": false
+            },
+            {
+              "id": "o4_1_3",
+              "text": "انفجرت",
+              "value": 0,
+              "feedback": "راجع نتائجك.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o4_1_4",
+              "text": "لا يمكن المقارنة",
+              "value": 0,
+              "feedback": "راجع نتائجك.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [
+            "6ddc32cd-a145-4ff5-b9e5-d40b60ea9963",
+            "0c359f76-e4ba-4caf-878f-f15c4ac1b436",
+            "b4c1f71a-ad32-4593-9800-e1f28757b947"
+          ],
+          "director_note": "تُستعاد فرضية الطالب من الرحلة 2 ويقارنها بنتيجته.",
+          "track": [
+            {
+              "item_id": "4ac76e5e-ce8d-456e-8802-e0d21af270d8",
+              "label": "مقارنة النتيجة بالفرضية",
+              "method": "AM-04",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "8584149b-90ae-4a7f-a794-03f13808e2cd",
+          "index": 2,
+          "start_seconds": 38,
+          "duration_seconds": 40,
+          "title": "لماذا يدخل الهواء؟",
+          "happening": "يتحول النموذج إلى صدر إنسان شفاف: في الشهيق ينقبض الحجاب الحاجز وينزل، وتتحرك الأضلاع إلى أعلى والخارج، فيكبر التجويف الصدري ويقل الضغط فيندفع الهواء إلى الرئتين؛ وفي الزفير يحدث العكس.",
+          "voice": "استنتج: لماذا يدخل الهواء إلى الرئتين في الشهيق؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "حجم أكبر ← ضغط أقل ← هواء يدخل",
+          "options": [
+            {
+              "id": "o4_2_1",
+              "text": "لأن الرئتين تتمددان بنفسهما وتسحبان الهواء",
+              "value": 0,
+              "feedback": "راجع استنتاجك.",
+              "error_code": "E-M2-BR-01",
+              "harmful": false
+            },
+            {
+              "id": "o4_2_2",
+              "text": "لأن الحجاب الحاجز يرتفع فيدفع الهواء إلى الداخل",
+              "value": 0,
+              "feedback": "راجع استنتاجك.",
+              "error_code": "E-M2-BR-02",
+              "harmful": false
+            },
+            {
+              "id": "o4_2_3",
+              "text": "لأن ضغط الهواء داخل الصدر يرتفع",
+              "value": 0,
+              "feedback": "راجع استنتاجك.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o4_2_4",
+              "text": "لأن انقباض الحجاب الحاجز وحركة الأضلاع يكبّران التجويف الصدري فيقل الضغط داخله، فيتحرك الهواء من الخارج الأعلى ضغطاً إلى الرئتين",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [
+            "6ddc32cd-a145-4ff5-b9e5-d40b60ea9963",
+            "0c359f76-e4ba-4caf-878f-f15c4ac1b436",
+            "b4c1f71a-ad32-4593-9800-e1f28757b947"
+          ],
+          "director_note": "المفهوم من كتاب الطالب، الدرس الثاني «جهازا التنفس والإخراج»، وحركة الحجاب الحاجز والأضلاع من الكراسة ص 55–56.",
+          "track": [
+            {
+              "item_id": "02394322-edb8-4662-a229-5dfcf511ca2c",
+              "label": "تفسير الشهيق والزفير",
+              "method": "AM-04",
+              "max": 30,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "8059be69-5655-4e18-91e1-9534ac7fdc90",
+          "index": 3,
+          "start_seconds": 78,
+          "duration_seconds": 36,
+          "title": "من المختبر إلى الحياة",
+          "happening": "يعود المعلم إلى الشاشة: لاعب كرة قدم يلهث بعد الجري، ثم مسعف يطبق الدفع البطني على شخص يختنق.",
+          "voice": "حين تلعب مباراة شاقة يرتفع ثاني أكسيد الكربون في دمك فيزداد معدل تنفسك. وحين يُسد مجرى الهواء يدفع المسعف الحجاب الحاجز إلى أعلى بقوة ليخرج الهواء ومعه الجسم العالق. أنت اليوم فهمت كيف يعمل هذا الحجاب.",
+          "speaker": {
+            "kind": "character",
+            "asset_id": "81d6ecd2-e666-4f8e-a7fd-a0a385a1fc34",
+            "code": "CHR-011"
+          },
+          "interaction_pattern": "IP-01",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "الحجاب الحاجز يحرك أنفاسك",
+          "options": [],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": []
+        }
+      ],
+      "items": [
+        {
+          "id": "4ac76e5e-ce8d-456e-8802-e0d21af270d8",
+          "shot_id": "0569d95a-0629-4715-a2a3-ee3e39b72ae2",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-04",
+          "label": "مقارنة النتيجة بالفرضية",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "02394322-edb8-4662-a229-5dfcf511ca2c",
+          "shot_id": "8584149b-90ae-4a7f-a794-03f13808e2cd",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-04",
+          "label": "تفسير الشهيق والزفير",
+          "weight": 3,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        }
+      ]
+    },
+    {
+      "id": "1f0a0de0-d1f9-43f1-a776-606e6c4e5982",
+      "index": 5,
+      "title": "الاختبار الختامي والاستخلاص",
+      "purpose": "summative",
+      "priority": 1,
+      "teaching_method": "TM-10",
+      "objective_outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+      "environment": {
+        "asset_id": "59488838-b5f2-4e1b-81d7-b7c79a4ece76",
+        "code": "ENV-001",
+        "zone": "السبورة وشاشة العرض",
+        "state": "بعد التجربة",
+        "delta": "لوحة الاختبار الختامي على الشاشة، والمعلم بجانب السبورة."
+      },
+      "estimated_seconds": 194,
+      "review_status": "draft",
+      "shots": [
+        {
+          "id": "569692f8-f18e-4c17-b9f3-8274f7f9e942",
+          "index": 1,
+          "start_seconds": 0,
+          "duration_seconds": 26,
+          "title": "السؤال 1",
+          "happening": "تظهر لوحة الاختبار على الشاشة بالسؤال وخياراته الأربعة.",
+          "voice": "ماذا تسمى عملية دخول الهواء إلى الرئتين؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "دخول الهواء",
+          "options": [
+            {
+              "id": "o5_1_1",
+              "text": "الزفير",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_1_2",
+              "text": "الشهيق",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_1_3",
+              "text": "الهضم",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_1_4",
+              "text": "الإخراج",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": [
+            {
+              "item_id": "5f0c1627-1d8d-426f-963b-5a832164602d",
+              "label": "السؤال 1: الشهيق",
+              "method": "AM-06",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "7395fad6-5dba-435c-a7b6-e21411e5754e",
+          "index": 2,
+          "start_seconds": 26,
+          "duration_seconds": 26,
+          "title": "السؤال 2",
+          "happening": "تظهر لوحة الاختبار على الشاشة بالسؤال وخياراته الأربعة.",
+          "voice": "في النموذج، ماذا تمثل البالونات؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "البالونات",
+          "options": [
+            {
+              "id": "o5_2_1",
+              "text": "الرئتين",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_2_2",
+              "text": "الحجاب الحاجز",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_2_3",
+              "text": "الأضلاع",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_2_4",
+              "text": "القصبة الهوائية",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": [
+            {
+              "item_id": "7f7b16d8-a782-4906-99ca-916e8f46d566",
+              "label": "السؤال 2: أجزاء النموذج",
+              "method": "AM-06",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "7ec1c721-a2d6-401a-895e-5151af2cadbc",
+          "index": 3,
+          "start_seconds": 52,
+          "duration_seconds": 28,
+          "title": "السؤال 3",
+          "happening": "تظهر لوحة الاختبار على الشاشة بالسؤال وخياراته الأربعة.",
+          "voice": "ماذا يحدث لحجم التجويف الصدري وضغط الهواء داخله في الشهيق؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "الحجم والضغط في الشهيق",
+          "options": [
+            {
+              "id": "o5_3_1",
+              "text": "يقل الحجم ويرتفع الضغط",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_3_2",
+              "text": "لا يتغيران",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_3_3",
+              "text": "يزداد الحجم ويقل الضغط",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_3_4",
+              "text": "يزداد الحجم ويرتفع الضغط",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": [
+            {
+              "item_id": "a809cb39-b272-4be0-812c-61a6fc98a972",
+              "label": "السؤال 3: الحجم والضغط",
+              "method": "AM-06",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "3afe9138-702c-493b-936c-f31a95eb79c3",
+          "index": 4,
+          "start_seconds": 80,
+          "duration_seconds": 28,
+          "title": "السؤال 4",
+          "happening": "تظهر لوحة الاختبار على الشاشة بالسؤال وخياراته الأربعة.",
+          "voice": "في أي اتجاه يتحرك الهواء دائماً؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "اتجاه حركة الهواء",
+          "options": [
+            {
+              "id": "o5_4_1",
+              "text": "من الضغط المنخفض إلى المرتفع",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_4_2",
+              "text": "إلى أعلى دائماً",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_4_3",
+              "text": "لا يتحرك إلا بالنفخ",
+              "value": 0,
+              "feedback": "راجع ما تعلمته.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_4_4",
+              "text": "من مناطق الضغط المرتفع إلى مناطق الضغط المنخفض",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": [
+            {
+              "item_id": "f0e07c4b-69c8-49ef-9322-52ed045afd1a",
+              "label": "السؤال 4: الضغط وحركة الهواء",
+              "method": "AM-06",
+              "max": 20,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "cb67f1cb-4be6-430c-b473-a2a4eb1a3f90",
+          "index": 5,
+          "start_seconds": 108,
+          "duration_seconds": 28,
+          "title": "السؤال 5",
+          "happening": "تظهر لوحة الاختبار على الشاشة بالسؤال وخياراته الأربعة.",
+          "voice": "لاحظت أن الغشاء المطاطي في النموذج لا يتحرك بسهولة. ما الصواب؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "النموذج لا يتحرك",
+          "options": [
+            {
+              "id": "o5_5_1",
+              "text": "أشده بقوة حتى يتحرك",
+              "value": 0,
+              "feedback": "قد يتمزق الغشاء أو ينكسر الأنبوب.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_5_2",
+              "text": "أخبر معلمي وأتعامل مع النموذج بلطف",
+              "value": 1,
+              "feedback": "صحيح.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_5_3",
+              "text": "أفك النموذج بنفسي",
+              "value": 0,
+              "feedback": "نفذ ما يطلبه معلمك فقط.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_5_4",
+              "text": "أضغط القارورة بكل قوتي",
+              "value": 0,
+              "feedback": "الضغط يكون بلطف.",
+              "error_code": null,
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [
+            "0898ff28-b7f7-42a6-b35b-ae32348d65db"
+          ],
+          "director_note": "",
+          "track": [
+            {
+              "item_id": "566ea049-94c0-49d2-b9b3-e15f5c506270",
+              "label": "السؤال 5: السلامة",
+              "method": "AM-06",
+              "max": 20,
+              "critical": true,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "d1126b89-dc7f-494c-bee5-e13c1fc67296",
+          "index": 6,
+          "start_seconds": 136,
+          "duration_seconds": 30,
+          "title": "سؤال البداية مرة أخرى",
+          "happening": "تتوقف الكرة المرشدة عند صدر إنسان شفاف يظهر فيه الحجاب الحاجز تحت الرئتين، ولوحة الاختيار بأربعة خيارات.",
+          "voice": "سؤال البداية من جديد بعد تجربتك: ماذا يحدث لعضلة الحجاب الحاجز في أثناء الشهيق؟",
+          "speaker": {
+            "kind": "narrator"
+          },
+          "interaction_pattern": "IP-09",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "الحجاب الحاجز في الشهيق",
+          "options": [
+            {
+              "id": "o5_6_1",
+              "text": "تختفي",
+              "value": 0,
+              "feedback": "راجع ما رأيته في التجربة.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_6_2",
+              "text": "لا تتحرك، فالرئتان تعملان وحدهما",
+              "value": 0,
+              "feedback": "راجع ما رأيته في التجربة.",
+              "error_code": "E-M2-BR-01",
+              "harmful": false
+            },
+            {
+              "id": "o5_6_3",
+              "text": "تنقبض وتتحرك إلى أسفل",
+              "value": 1,
+              "feedback": "صحيح: كما سحبت الغشاء إلى أسفل فامتلأت البالونات.",
+              "error_code": null,
+              "harmful": false
+            },
+            {
+              "id": "o5_6_4",
+              "text": "تنبسط وترتفع إلى أعلى",
+              "value": 0,
+              "feedback": "راجع ما رأيته في التجربة.",
+              "error_code": "E-M2-BR-02",
+              "harmful": false
+            }
+          ],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "بعدي يُسجَّل بلا خصم للمقارنة مع اللقطة 1-3.",
+          "track": [
+            {
+              "item_id": "32fe75e7-96c6-4d1d-bbd6-6b3b670acdd2",
+              "label": "البعدي: دور الحجاب الحاجز في الشهيق",
+              "method": "AM-12",
+              "max": 10,
+              "critical": false,
+              "recorded_only": true,
+              "time_target_seconds": null
+            }
+          ]
+        },
+        {
+          "id": "d0a45c87-2a9a-4536-a584-54f9d1944fb7",
+          "index": 7,
+          "start_seconds": 166,
+          "duration_seconds": 28,
+          "title": "اشرح بلسانك",
+          "happening": "يقف المعلم بجانب السبورة وعليها رسم الصدر في الشهيق والزفير.",
+          "voice": "قبل أن نختم: اشرح بجملة واحدة لماذا امتلأت البالونات حين سحبت الغشاء المطاطي إلى أسفل. أحسنت. فهمت اليوم كيف تتنفس.",
+          "speaker": {
+            "kind": "character",
+            "asset_id": "81d6ecd2-e666-4f8e-a7fd-a0a385a1fc34",
+            "code": "CHR-011"
+          },
+          "interaction_pattern": "IP-14",
+          "target_asset": {
+            "asset_id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+            "code": "ELM-006"
+          },
+          "on_screen_text": "لماذا امتلأت البالونات؟",
+          "options": [],
+          "frame": {
+            "image_url": null,
+            "pos": {}
+          },
+          "knowledge_card_ids": [],
+          "director_note": "",
+          "track": [
+            {
+              "item_id": "7972116a-972d-4979-97ea-062cb750f0f3",
+              "label": "التقييم الذاتي: تفسير الشهيق في النموذج",
+              "method": "AM-11",
+              "max": 10,
+              "critical": false,
+              "recorded_only": false,
+              "time_target_seconds": null
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "5f0c1627-1d8d-426f-963b-5a832164602d",
+          "shot_id": "569692f8-f18e-4c17-b9f3-8274f7f9e942",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-06",
+          "label": "السؤال 1: الشهيق",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "7f7b16d8-a782-4906-99ca-916e8f46d566",
+          "shot_id": "7395fad6-5dba-435c-a7b6-e21411e5754e",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-06",
+          "label": "السؤال 2: أجزاء النموذج",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "a809cb39-b272-4be0-812c-61a6fc98a972",
+          "shot_id": "7ec1c721-a2d6-401a-895e-5151af2cadbc",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-06",
+          "label": "السؤال 3: الحجم والضغط",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "f0e07c4b-69c8-49ef-9322-52ed045afd1a",
+          "shot_id": "3afe9138-702c-493b-936c-f31a95eb79c3",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-06",
+          "label": "السؤال 4: الضغط وحركة الهواء",
+          "weight": 2,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "566ea049-94c0-49d2-b9b3-e15f5c506270",
+          "shot_id": "cb67f1cb-4be6-430c-b473-a2a4eb1a3f90",
+          "outcome_id": "cb76b7a4-af27-44c9-ae7a-30c1d8aa1ea1",
+          "method": "AM-06",
+          "label": "السؤال 5: السلامة",
+          "weight": 2,
+          "critical": true,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "32fe75e7-96c6-4d1d-bbd6-6b3b670acdd2",
+          "shot_id": "d1126b89-dc7f-494c-bee5-e13c1fc67296",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-12",
+          "label": "البعدي: دور الحجاب الحاجز في الشهيق",
+          "weight": 1,
+          "critical": false,
+          "recorded_only": true,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        },
+        {
+          "id": "7972116a-972d-4979-97ea-062cb750f0f3",
+          "shot_id": "d0a45c87-2a9a-4536-a584-54f9d1944fb7",
+          "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+          "method": "AM-11",
+          "label": "التقييم الذاتي: تفسير الشهيق في النموذج",
+          "weight": 1,
+          "critical": false,
+          "recorded_only": false,
+          "on_optimal_path": true,
+          "time_target_seconds": null
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "59488838-b5f2-4e1b-81d7-b7c79a4ece76",
+      "code": "ENV-001",
+      "kind": "environment",
+      "title": "مختبر العلوم المدرسي",
+      "build_status": "proposed",
+      "platform": "",
+      "license": "amad_owned",
+      "spec": {
+        "zones": [
+          "طاولة التجارب",
+          "خزانة المواد والكواشف",
+          "الحوض وركن السلامة",
+          "السبورة وشاشة العرض",
+          "باب المختبر"
+        ],
+        "states": [
+          "هادئ قبل الحصة",
+          "أثناء التجربة",
+          "إنذار سلامة",
+          "مساءً بإضاءة خافتة"
+        ],
+        "source_count": 42
+      },
+      "image_url": null,
+      "plan_image_url": null
+    },
+    {
+      "id": "e9276ad0-61b9-4c72-a22c-6c20109ebd15",
+      "code": "ELM-006",
+      "kind": "element",
+      "title": "شاشة عرض المختبر",
+      "build_status": "built",
+      "platform": "Meta Quest 3 / PICO 4 / WebXR",
+      "license": "amad_owned",
+      "spec": {
+        "states": [
+          "جدول بيانات",
+          "رسم تخطيطي",
+          "منحنى الجهد والتيار",
+          "بث مباشر"
+        ],
+        "interactive": false
+      },
+      "image_url": null,
+      "plan_image_url": null
+    },
+    {
+      "id": "81d6ecd2-e666-4f8e-a7fd-a0a385a1fc34",
+      "code": "CHR-011",
+      "kind": "character",
+      "title": "معلم العلوم",
+      "build_status": "proposed",
+      "platform": "Meta Quest 3 / PICO 4 / WebXR",
+      "license": "amad_owned",
+      "spec": {
+        "age": "في الثلاثينات",
+        "role": "معلم العلوم في المرحلتين الابتدائية والمتوسطة",
+        "voice": "رجل سعودي ودود واضح",
+        "attire": "ثوب أبيض وشماغ وعقال، بلا معطف مختبر",
+        "dialect": "فصحى مبسطة تناسب طلاب الابتدائي والمتوسط"
+      },
+      "image_url": null,
+      "plan_image_url": null
+    }
+  ],
+  "knowledge_cards": [
+    {
+      "id": "0898ff28-b7f7-42a6-b35b-ae32348d65db",
+      "code": "KC-1187",
+      "type": "procedure",
+      "title": "السلامة مع النموذج",
+      "text": "أتعامل مع النموذج والأنبوب الزجاجي بلطف فلا أشد الغشاء بعنف ولا أضغط القارورة بقوة، وأخبر معلمي فوراً إذا انكسر الزجاج أو انسكب الماء الملون، ولا أعمل إلا ما يطلبه معلمي.",
+      "source": {
+        "page": "15",
+        "title": "كراسة التجارب العملية — العلوم الصف الثاني المتوسط",
+        "publisher": "وزارة التعليم"
+      },
+      "status": "draft",
+      "error_code": null
+    },
+    {
+      "id": "9bb092f6-d8ec-4090-a03a-b445715b1882",
+      "code": "KC-1193",
+      "type": "common_error",
+      "title": "اتجاه الحجاب الحاجز",
+      "text": "خطأ شائع: الظن أن الحجاب الحاجز يرتفع في الشهيق، والصواب أنه ينقبض ويتحرك إلى أسفل في الشهيق، وينبسط ويرتفع في الزفير.",
+      "source": {
+        "page": "—",
+        "title": "سجل الأخطاء الشائعة — المختبر العلمي التطبيقي الغامر (العلوم، عملية التنفس)",
+        "publisher": "وزارة التعليم"
+      },
+      "status": "draft",
+      "error_code": "E-M2-BR-02"
+    },
+    {
+      "id": "ac84e32a-a92b-457a-accf-b70b001f0c11",
+      "code": "KC-1192",
+      "type": "common_error",
+      "title": "الرئتان تسحبان الهواء وحدهما",
+      "text": "خطأ شائع: الظن أن الرئتين تتمددان بنفسهما فتسحبان الهواء، والصواب أن انقباض الحجاب الحاجز وحركة الأضلاع تكبّر التجويف الصدري فيقل الضغط داخله ويدخل الهواء.",
+      "source": {
+        "page": "—",
+        "title": "سجل الأخطاء الشائعة — المختبر العلمي التطبيقي الغامر (العلوم، عملية التنفس)",
+        "publisher": "وزارة التعليم"
+      },
+      "status": "draft",
+      "error_code": "E-M2-BR-01"
+    },
+    {
+      "id": "501839fb-ae0f-4a6b-bc21-0cc491ad4dae",
+      "code": "KC-1188",
+      "type": "procedure",
+      "title": "خطوات تجربة التنفس",
+      "text": "أحصل على نموذج الصدر من معلمي، وأدفع الغشاء المطاطي بلطف ثم أسحبه وألاحظ مستوى الماء في الأنبوب، ثم أطابق أجزاء النموذج بأجزاء صدر الإنسان، ثم أقارن حركة الغشاء بحركة الحجاب الحاجز، ثم أضغط جوانب القارورة بلطف وأتركها وأقارنها بحركة جدار الصدر.",
+      "source": {
+        "page": "55–56",
+        "title": "كراسة التجارب العملية — العلوم الصف الثاني المتوسط",
+        "publisher": "وزارة التعليم"
+      },
+      "status": "draft",
+      "error_code": null
+    },
+    {
+      "id": "6ddc32cd-a145-4ff5-b9e5-d40b60ea9963",
+      "code": "KC-1189",
+      "type": "definition",
+      "title": "الشهيق والزفير",
+      "text": "التنفس دخول الهواء إلى الرئتين وخروجه منهما، ويسمى الدخول شهيقاً والخروج زفيراً، وتنقبض عضلة الحجاب الحاجز في أثناء الشهيق وتنبسط خلال الزفير.",
+      "source": {
+        "page": "55",
+        "title": "كراسة التجارب العملية — العلوم الصف الثاني المتوسط",
+        "publisher": "وزارة التعليم"
+      },
+      "status": "draft",
+      "error_code": null
+    },
+    {
+      "id": "0c359f76-e4ba-4caf-878f-f15c4ac1b436",
+      "code": "KC-1190",
+      "type": "fact",
+      "title": "الضغط وحركة الهواء",
+      "text": "يتحرك الهواء من مناطق الضغط المرتفع إلى مناطق الضغط المنخفض، وانقباض الحجاب الحاجز وانبساطه يغير حجم التجويف الصدري ومن ثم ضغط الهواء داخله، فيساعد على حركة الغازات من الرئتين وإليهما.",
+      "source": {
+        "page": "الدرس الثاني",
+        "title": "كتاب الطالب — العلوم الصف الثاني المتوسط، الفصل الدراسي الأول",
+        "publisher": "وزارة التعليم"
+      },
+      "status": "draft",
+      "error_code": null
+    },
+    {
+      "id": "b4c1f71a-ad32-4593-9800-e1f28757b947",
+      "code": "KC-1191",
+      "type": "fact",
+      "title": "الحجاب الحاجز والأضلاع",
+      "text": "يكون الحجاب الحاجز منقبضاً (مشدوداً) إذا كان في أسفل، ومنبسطاً حين يندفع إلى أعلى، وحين يتحرك جدار الصدر إلى الخارج تتحرك الأضلاع إلى أعلى ويصبح التجويف الصدري أكبر.",
+      "source": {
+        "page": "56",
+        "title": "كراسة التجارب العملية — العلوم الصف الثاني المتوسط",
+        "publisher": "وزارة التعليم"
+      },
+      "status": "draft",
+      "error_code": null
+    }
+  ],
+  "scoring": {
+    "standard": "nasij-scoring/v1",
+    "project": {
+      "id": "b2015a21-4656-5589-ab1e-afc071563484",
+      "title": "عملية التنفس",
+      "section": "F"
+    },
+    "config": {
+      "performance_weight": 0.6,
+      "quiz_weight": 0.4,
+      "pass_composite": 0.7,
+      "min_performance": 0.6,
+      "min_quiz": 0.5,
+      "critical_cap": 0.5,
+      "critical_max_per_scene": 3,
+      "hint_penalties": [
+        0.1,
+        0.25
+      ],
+      "false_alarm_free_ratio": 0.25,
+      "words_per_second": 2.2,
+      "seconds_per_option": 5,
+      "section_caps_minutes": {
+        "F": 42,
+        "P": 30,
+        "S": 20
+      },
+      "min_observations": {
+        "F": 2,
+        "P": 3,
+        "S": 3
+      },
+      "max_narration_seconds": 90
+    },
+    "scenes": [
+      {
+        "id": "32e3cfb4-fc8e-4f33-ae45-1cf6f89fdc79",
+        "title": "التهيئة: تتنفس شئت أم أبيت",
+        "purpose": "baseline",
+        "priority": 1,
+        "attempt_factors": [
+          1
+        ],
+        "hints_allowed": false,
+        "counts_in_score": false,
+        "max": 20,
+        "items": [
+          {
+            "id": "974fbc3b-94b6-4bb0-b131-6eb5dc36fc28",
+            "shot_id": "5093a297-d9b6-4ef4-91ab-56b4240652d7",
+            "outcome_id": "cb76b7a4-af27-44c9-ae7a-30c1d8aa1ea1",
+            "method": "AM-03",
+            "label": "اكتشاف خطأي السلامة قبل البدء",
+            "weight": 2,
+            "max": 20,
+            "critical": true,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "0788b598-92a6-43af-bcbd-f0f0ce01eb26",
+            "shot_id": "42fadd5a-15a3-4e9c-8c03-b0b3f61cd530",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-12",
+            "label": "القبلي: دور الحجاب الحاجز في الشهيق",
+            "weight": 1,
+            "max": 10,
+            "critical": false,
+            "recorded_only": true,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          }
+        ]
+      },
+      {
+        "id": "7ffacaf1-052c-4e95-a82c-1892e526f193",
+        "title": "خطّط لرصدك",
+        "purpose": "formative",
+        "priority": 2,
+        "attempt_factors": [
+          1,
+          0.5,
+          0
+        ],
+        "hints_allowed": true,
+        "counts_in_score": true,
+        "max": 30,
+        "items": [
+          {
+            "id": "b0757779-cf43-46d4-9162-d5576908e3c0",
+            "shot_id": "fb7ef894-7e67-4b04-acf4-0f4e3e421fce",
+            "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+            "method": "AM-04",
+            "label": "تخطيط استعمال النموذج",
+            "weight": 2,
+            "max": 20,
+            "critical": true,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "cd08acb8-be74-43c0-a689-e4acad55b4c8",
+            "shot_id": "7af8c112-5363-4e87-b1de-a8f9674c14d6",
+            "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+            "method": "AM-04",
+            "label": "صياغة الفرضية واختيارها",
+            "weight": 1,
+            "max": 10,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          }
+        ]
+      },
+      {
+        "id": "35b2e1ab-8374-4795-82d7-c01e22a4e03b",
+        "title": "التجربة: ماذا يفعل الحجاب الحاجز؟",
+        "purpose": "formative",
+        "priority": 1,
+        "attempt_factors": [
+          1,
+          0.5,
+          0
+        ],
+        "hints_allowed": true,
+        "counts_in_score": true,
+        "max": 80,
+        "items": [
+          {
+            "id": "7cf4c421-4db6-4252-b1bc-c421ed06557a",
+            "shot_id": "7983e2f0-d46d-4e78-86fa-cc9a007e3158",
+            "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+            "method": "AM-02",
+            "label": "ترتيب خطوات التجربة",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "4be3d676-a7c5-470e-b228-d0e8395ebfa3",
+            "shot_id": "72be5c1e-b157-47c1-826d-f85df28e3b22",
+            "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+            "method": "AM-01",
+            "label": "ملاحظة أثر حركة الغشاء",
+            "weight": 2,
+            "max": 20,
+            "critical": true,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "f82543c6-8974-47cf-a21e-52e557b727e2",
+            "shot_id": "57556c71-8db0-4245-b1bb-6709874eb5bf",
+            "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+            "method": "AM-01",
+            "label": "مطابقة أجزاء النموذج",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "58e415f7-2183-46f6-a947-c68cbe19ba30",
+            "shot_id": "2c464ec3-e33b-49ed-a91a-8d14089e9772",
+            "outcome_id": "c4730e8a-4536-4a52-8096-6356e0b15aee",
+            "method": "AM-01",
+            "label": "ملاحظة حركة جدار الصدر",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          }
+        ]
+      },
+      {
+        "id": "47ab0457-8c7f-4498-8159-b2d0f070b28c",
+        "title": "الاستنتاج: الشهيق والزفير",
+        "purpose": "formative",
+        "priority": 1,
+        "attempt_factors": [
+          1,
+          0.5,
+          0
+        ],
+        "hints_allowed": true,
+        "counts_in_score": true,
+        "max": 50,
+        "items": [
+          {
+            "id": "4ac76e5e-ce8d-456e-8802-e0d21af270d8",
+            "shot_id": "0569d95a-0629-4715-a2a3-ee3e39b72ae2",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-04",
+            "label": "مقارنة النتيجة بالفرضية",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "02394322-edb8-4662-a229-5dfcf511ca2c",
+            "shot_id": "8584149b-90ae-4a7f-a794-03f13808e2cd",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-04",
+            "label": "تفسير الشهيق والزفير",
+            "weight": 3,
+            "max": 30,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          }
+        ]
+      },
+      {
+        "id": "1f0a0de0-d1f9-43f1-a776-606e6c4e5982",
+        "title": "الاختبار الختامي والاستخلاص",
+        "purpose": "summative",
+        "priority": 1,
+        "attempt_factors": [
+          1
+        ],
+        "hints_allowed": false,
+        "counts_in_score": true,
+        "max": 110,
+        "items": [
+          {
+            "id": "5f0c1627-1d8d-426f-963b-5a832164602d",
+            "shot_id": "569692f8-f18e-4c17-b9f3-8274f7f9e942",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-06",
+            "label": "السؤال 1: الشهيق",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "7f7b16d8-a782-4906-99ca-916e8f46d566",
+            "shot_id": "7395fad6-5dba-435c-a7b6-e21411e5754e",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-06",
+            "label": "السؤال 2: أجزاء النموذج",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "a809cb39-b272-4be0-812c-61a6fc98a972",
+            "shot_id": "7ec1c721-a2d6-401a-895e-5151af2cadbc",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-06",
+            "label": "السؤال 3: الحجم والضغط",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "f0e07c4b-69c8-49ef-9322-52ed045afd1a",
+            "shot_id": "3afe9138-702c-493b-936c-f31a95eb79c3",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-06",
+            "label": "السؤال 4: الضغط وحركة الهواء",
+            "weight": 2,
+            "max": 20,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "566ea049-94c0-49d2-b9b3-e15f5c506270",
+            "shot_id": "cb67f1cb-4be6-430c-b473-a2a4eb1a3f90",
+            "outcome_id": "cb76b7a4-af27-44c9-ae7a-30c1d8aa1ea1",
+            "method": "AM-06",
+            "label": "السؤال 5: السلامة",
+            "weight": 2,
+            "max": 20,
+            "critical": true,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "32fe75e7-96c6-4d1d-bbd6-6b3b670acdd2",
+            "shot_id": "d1126b89-dc7f-494c-bee5-e13c1fc67296",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-12",
+            "label": "البعدي: دور الحجاب الحاجز في الشهيق",
+            "weight": 1,
+            "max": 10,
+            "critical": false,
+            "recorded_only": true,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          },
+          {
+            "id": "7972116a-972d-4979-97ea-062cb750f0f3",
+            "shot_id": "d0a45c87-2a9a-4536-a584-54f9d1944fb7",
+            "outcome_id": "84afe281-f550-4f70-9c4f-354a41db59c8",
+            "method": "AM-11",
+            "label": "التقييم الذاتي: تفسير الشهيق في النموذج",
+            "weight": 1,
+            "max": 10,
+            "critical": false,
+            "recorded_only": false,
+            "on_optimal_path": true,
+            "time_target_seconds": null
+          }
+        ]
+      }
+    ],
+    "cmi5": {
+      "score_raw": "integer",
+      "score_min": 0,
+      "score_max": "sum of scene max over counted scenes",
+      "scaled": "performance",
+      "pass_rule": "composite>=pass_composite && performance>=min_performance && quiz>=min_quiz && !critical_open"
+    },
+    "xapi": {
+      "verbs": [
+        "attempted",
+        "answered",
+        "completed",
+        "passed",
+        "failed"
+      ],
+      "one_statement_per_attempt": true,
+      "standard": "IEEE 9274.1.1-2023"
+    }
+  }
+}

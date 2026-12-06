@@ -145,7 +145,7 @@ export class Panel {
         btns.push({ ...b, x, y, w, h, lines: [b.label], size: 32 * scale });
       });
       y += h + pad;
-    }
+    } else y += pad * 0.6;
     return { ops, btns, bottom: y };
   }
 
@@ -159,8 +159,15 @@ export class Panel {
       res = this.layout(scale);
     }
     this.buttons = res.btns;
+    // اللوحة بطول النص: يُرسم الجزء العلوي فقط ويُعرض وحده، ويبقى مركز اللوحة في مكانه
+    const h = Math.min(this.H, Math.max(Math.round(res.bottom), 180));
+    this.visH = h;
+    const k = h / this.H;
+    this.texture.repeat.set(1, k);
+    this.texture.offset.set(0, 1 - k);
+    this.mesh.scale.y = k;
     ctx.clearRect(0, 0, this.W, this.H);
-    roundRect(ctx, 4, 4, this.W - 8, this.H - 8, 36);
+    roundRect(ctx, 4, 4, this.W - 8, h - 8, 36);
     ctx.fillStyle = COLORS.bg;
     ctx.fill();
     ctx.lineWidth = 5;
@@ -217,7 +224,7 @@ export class Panel {
   buttonAt(uv) {
     if (!uv) return null;
     const x = uv.x * this.W;
-    const y = (1 - uv.y) * this.H;
+    const y = (1 - uv.y) * (this.visH || this.H);
     const b = this.buttons.find((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
     if (!b || b.state === 'disabled') return null;
     return b.id;

@@ -36,8 +36,8 @@ class Narration {
 }
 
 export class Flow {
-  constructor({ pkg, scorer, panel, lab, model, human, input, panelHandler }) {
-    Object.assign(this, { pkg, scorer, panel, lab, model, human, input, panelHandler });
+  constructor({ pkg, scorer, panel, lab, model, human, input, panelHandler, loco }) {
+    Object.assign(this, { pkg, scorer, panel, lab, model, human, input, panelHandler, loco });
     this.cards = new Map(pkg.knowledge_cards.map((c) => [c.id, c]));
     this.rulesScenes = new Map(pkg.scoring.scenes.map((s) => [s.id, s]));
     this.items = new Map(pkg.scoring.scenes.flatMap((s) => s.items.map((i) => [i.id, i])));
@@ -128,6 +128,7 @@ export class Flow {
       ['start']
     );
     void start;
+    await this.loco?.goTo('bench'); // يمشي المتعلم من الباب إلى طاولة العمل
     for (const scene of this.pkg.scenes) {
       if (scene.index < startScene) continue;
       await this.sceneIntro(scene);
@@ -238,6 +239,7 @@ export class Flow {
           finished = true;
           return draw(true);
         }
+        this.input.haptic?.(ok || recordOnly || prediction ? 'ok' : 'no');
         if (ok) {
           states[id] = 'correct';
           note = { text: opt.feedback, color: 'rgba(31, 143, 90, 0.25)' };
@@ -308,6 +310,7 @@ export class Flow {
           if (target) {
             if (found.has(key)) return;
             found.add(key);
+            this.input.haptic?.('ok');
             markAt(hit.object, '✓ ' + target.found, '#3ddc84');
             if (key === 'membrane') this.model.yank = false;
             if (found.size === cfg.targets.length) {
@@ -319,6 +322,7 @@ export class Flow {
             } else draw(false);
           } else {
             falseAlarms++;
+            this.input.haptic?.('no');
             const s = markAt(hit.object, 'ليس خطأ سلامة', '#ff6b6b');
             setTimeout(() => {
               this.lab.root.remove(s);
@@ -411,6 +415,7 @@ export class Flow {
         const i = Number(id.slice(2));
         if (picked.includes(i)) return;
         if (i !== picked.length) {
+          this.input.haptic?.('no');
           // خطأ واحد يعيد البطاقات مع تلميح
           if (factors[Math.min(attempt, factors.length - 1)] === 0) {
             picked = cfg.steps.map((_, k) => k);
@@ -509,12 +514,14 @@ export class Flow {
     const tryMatch = () => {
       if (!selCard || !selPart) return;
       if (selCard === selPart) {
+        this.input.haptic?.('ok');
         matched.add(selCard);
         const p = cfg.pairs.find((x) => x.part === selCard);
         model.attachLabel(selCard, p.label, { border: '#3ddc84' });
         model.highlight(selCard, 0x114422);
         note = null;
       } else {
+        this.input.haptic?.('no');
         const want = cfg.pairs.find((x) => x.part === selCard).label;
         note = `${cfg.modelNames[selPart]} لا تمثل ${want}. ${cfg.hint}`;
         model.highlight(selPart, null);

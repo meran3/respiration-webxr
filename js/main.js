@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { VRButton } from 'three/addons/webxr/VRButton.js';
 import { CONFIG } from './config.js';
 import { Panel, FONT } from './textPanel.js';
@@ -9,6 +8,7 @@ import { HumanChest } from './humanChest.js';
 import { Input, panelHandler } from './input.js';
 import { createScorer } from './scoring.js';
 import { Flow } from './flow.js';
+import { Locomotion } from './locomotion.js';
 
 const status = document.getElementById('status');
 const setStatus = (t) => status && (status.textContent = t);
@@ -36,15 +36,9 @@ async function main() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(window.innerWidth < window.innerHeight ? 78 : 60, window.innerWidth / window.innerHeight, 0.02, 50);
-  camera.position.set(0.1, 1.58, 0.42);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0.1, 1.08, -0.85);
-  controls.enableDamping = true;
-  controls.minDistance = 0.2;
-  controls.enablePan = false;
-  controls.maxDistance = 3.5;
-  controls.maxPolarAngle = Math.PI * 0.62;
-  controls.update();
+  // حركة كإنسان: التفات من نقطة ثابتة ونقاط وقوف بارتفاع العين (انظري CLAUDE.md)
+  const loco = new Locomotion(renderer, camera, scene);
+  loco.place('entry');
 
   const lab = new Lab(scene, renderer);
   const model = new ChestModel();
@@ -62,12 +56,12 @@ async function main() {
   panel.mesh.lookAt(0, 1.45, 0.15);
   scene.add(panel.mesh);
 
-  const input = new Input(renderer, camera, scene, controls);
+  const input = new Input(renderer, camera, scene, loco);
   const pHandler = panelHandler(panel);
   input.setHandlers([pHandler]);
 
   const scorer = createScorer(pkg.scoring, { baselineCriticalCounts: CONFIG.BASELINE_CRITICAL_COUNTS });
-  const flow = new Flow({ pkg, scorer, panel, lab, model, human, input, panelHandler: pHandler });
+  const flow = new Flow({ pkg, scorer, panel, lab, model, human, input, panelHandler: pHandler, loco });
 
   document.body.appendChild(VRButton.createButton(renderer));
   setStatus('');
@@ -93,11 +87,11 @@ async function main() {
     (renderer.xr.isPresenting ? renderer.xr.getCamera() : camera).getWorldPosition(eye);
     lab.update(dt, yankPos, eye);
     input.update();
-    if (!renderer.xr.isPresenting) controls.update();
+    loco.update(dt);
     renderer.render(scene, camera);
   });
 
-  if (CONFIG.DEBUG) Object.assign(window, { THREE, scene, camera, renderer, model, human, lab, flow, scorer, panel, input });
+  if (CONFIG.DEBUG) Object.assign(window, { THREE, scene, camera, renderer, model, human, lab, flow, scorer, panel, input, loco });
   const startScene = Number(new URLSearchParams(location.search).get('scene')) || 1;
   flow.run(startScene).catch((e) => {
     console.error(e);

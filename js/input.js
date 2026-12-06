@@ -122,12 +122,18 @@ export class Input {
       attachAmadController(grip, factory.createControllerModel(grip));
       this.scene.add(grip);
       (this.grips ||= []).push(grip);
-      const src = { id: 'xr' + i, controller, line, dot };
+      const src = { id: 'xr' + i, controller, line, dot, gamepad: null };
       this.sources.set(src.id, src);
+      controller.addEventListener('connected', (e) => (src.gamepad = e.data?.gamepad || null));
       controller.addEventListener('selectstart', () => {
         const rc = this.xrRay(src);
         const p = this.pick(rc);
-        if (p) this.press(src, p, rc.ray, rc.ray.direction);
+        if (p) {
+          this.lastSrc = src;
+          this.haptic('press', src);
+          this.press(src, p, rc.ray, rc.ray.direction);
+          if (src.drag) this.haptic('grab', src);
+        }
       });
       controller.addEventListener('selectend', () => {
         const p = this.pick(this.xrRay(src));
@@ -138,6 +144,18 @@ export class Input {
         src.drag = null;
       });
     }
+  }
+
+  /** اهتزاز يد التحكم: press | grab | ok | no */
+  haptic(kind, src = this.lastSrc) {
+    const act = src?.gamepad?.hapticActuators?.[0];
+    if (!act?.pulse) return;
+    const P = { press: [0.25, 25], grab: [0.45, 45], ok: [0.6, 90], no: [0.9, 60] }[kind];
+    if (!P) return;
+    try {
+      act.pulse(P[0], P[1]);
+      if (kind === 'no') setTimeout(() => act.pulse(P[0], P[1]), 140);
+    } catch {}
   }
 
   xrRay(src) {

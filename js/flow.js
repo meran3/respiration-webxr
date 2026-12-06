@@ -588,6 +588,7 @@ export class Flow {
     );
     const fraction = { r1: 1, r2: 0.5, r3: 0 }[id];
     if (item) this.scorer.record(item.id, { fraction, response: id, correct: fraction === 1 });
+    this.narration.play(shot.id + '-closing'); // «أحسنت...» بعد أن يشرح الطالب، لا قبله
     await this.ask(
       this.base(scene, shot, { voice: cfg.closing, buttons: [{ id: 'next', label: 'عرض النتيجة', kind: 'action' }] }),
       ['next']

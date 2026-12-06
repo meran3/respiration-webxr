@@ -11,8 +11,8 @@ const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, rough
 export const LAYOUT = {
   tableTop: 0.9,
   model: new THREE.Vector3(-0.1, 0.9, -0.6),
-  panel: new THREE.Vector3(0.66, 1.48, -0.8),
-  human: new THREE.Vector3(-0.8, 0.94, -0.78),
+  panel: new THREE.Vector3(0.6, 1.45, -0.72),
+  human: new THREE.Vector3(-0.64, 0.94, -0.8),
   screen: new THREE.Vector3(0, 2.05, -4.367),
   teacher: new THREE.Vector3(-0.88, 0, -2.7),
 };

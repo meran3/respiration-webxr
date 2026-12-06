@@ -3,9 +3,9 @@ import * as THREE from 'three';
 export const FONT = '"Cairo", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif';
 
 const COLORS = {
-  bg: 'rgba(14, 28, 46, 0.94)',
+  bg: 'rgba(12, 24, 40, 0.97)',
   border: '#5fb3ff',
-  text: '#eef5ff',
+  text: '#ffffff',
   muted: '#9fb6cf',
   speaker: '#ffd479',
   title: '#ffffff',
@@ -58,7 +58,7 @@ export class Panel {
     this.ctx = this.canvas.getContext('2d');
     this.texture = new THREE.CanvasTexture(this.canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;
-    this.texture.anisotropy = 4;
+    this.texture.anisotropy = 8;
     this.mesh = new THREE.Mesh(
       new THREE.PlaneGeometry(width, height),
       new THREE.MeshBasicMaterial({ map: this.texture, transparent: true, toneMapped: false })
@@ -107,8 +107,8 @@ export class Panel {
     if (c.header) text(c.header, 26 * scale, COLORS.muted, 600, 0.3);
     if (c.title) text(c.title, 42 * scale, COLORS.title, 700, 0.4);
     if (c.speaker) text(c.speaker, 26 * scale, COLORS.speaker, 700, 0.1);
-    if (c.voice) text(c.voice, 32 * scale, COLORS.text, 400, 0.6);
-    for (const b of c.body || []) text(b, 30 * scale, COLORS.text, 400, 0.4);
+    if (c.voice) text(c.voice, 32 * scale, COLORS.text, 500, 0.6);
+    for (const b of c.body || []) text(b, 30 * scale, COLORS.text, 500, 0.4);
     if (c.note) {
       ctx.font = `600 ${28 * scale}px ${FONT}`;
       const lines = wrapLines(ctx, c.note, maxW - 40 * scale);
@@ -152,9 +152,11 @@ export class Panel {
   draw() {
     const ctx = this.ctx;
     ctx.direction = 'rtl';
-    let scale = 1;
+    // المقاسات مكتوبة لعرض 1024 بكسل؛ نكبّرها بنسبة دقة اللوحة، مع تكبير 10% للوضوح
+    const base = (this.W / 1024) * 1.1;
+    let scale = base;
     let res = this.layout(scale);
-    while (res.bottom > this.H - 10 && scale > 0.55) {
+    while (res.bottom > this.H - 10 && scale > 0.6 * base) {
       scale -= 0.06;
       res = this.layout(scale);
     }

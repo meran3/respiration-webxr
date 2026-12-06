@@ -10,7 +10,7 @@ export const STANDS = {
   // عند باب المختبر قبل البدء
   entry: { pos: new THREE.Vector3(0.25, 0, 1.55), look: new THREE.Vector3(0.1, 1.25, -0.8) },
   // أمام طاولة الجزيرة: النموذج أمامك، واللوحة يمينك، وصدر الإنسان يسارك، والسبورة خلف الطاولة
-  bench: { pos: new THREE.Vector3(0.08, 0, 0.08), look: new THREE.Vector3(-0.02, 1.12, -0.85) },
+  bench: { pos: new THREE.Vector3(0.05, 0, -0.02), look: new THREE.Vector3(0.0, 1.28, -0.8) },
 };
 
 const WALK_SPEED = 1.2; // م/ث

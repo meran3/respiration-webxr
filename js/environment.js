@@ -10,10 +10,11 @@ const BRAND = { purple:'#7C3AED', amber:'#F59E0B', navy:'#0F172A', slate:'#4B515
 export function buildEnvironment(scene, renderer){
 const logoImg = new Image();
 const ROOM = {x0:-4.2, x1:4.2, z0:-4.4, z1:3.6, h:3.2};
-renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
-{ const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture; scene.environmentIntensity=.5; pm.dispose(); }
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.15;
+{ const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture; scene.environmentIntensity=.8; pm.dispose(); }
 scene.background = new THREE.Color(0xE9ECEF);
-scene.add(new THREE.HemisphereLight(0xffffff, 0xc4cad1, 1.15));
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc4cad1, 1.4));
+const benchLight = new THREE.DirectionalLight(0xffffff, 1.1); benchLight.position.set(0.5,4,1.5); benchLight.target.position.set(0,0.9,-0.7); scene.add(benchLight, benchLight.target);   // إضاءة مكان العمل من جهة المتعلم
 const sun = new THREE.DirectionalLight(0xfff4e6, 1.55); sun.position.set(-7,4.5,.5); scene.add(sun);     // ضوء النوافذ (يسار)
 const fill = new THREE.DirectionalLight(0xffffff, .55); fill.position.set(2.5,6,3); scene.add(fill);    // ضوء السقف
 

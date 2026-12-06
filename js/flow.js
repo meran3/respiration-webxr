@@ -630,7 +630,7 @@ export class Flow {
           noteColor: s.passed ? 'rgba(31, 143, 90, 0.25)' : 'rgba(168, 58, 58, 0.25)',
           buttons: [
             { id: 'again', label: 'إعادة التجربة', kind: 'action' },
-            ...(this.input.renderer.xr.isPresenting ? [] : [{ id: 'save', label: 'تنزيل النتيجة', kind: 'action' }]),
+            ...(CONFIG.DEBUG && !this.input.renderer.xr.isPresenting ? [{ id: 'save', label: 'تنزيل النتيجة', kind: 'action' }] : []), // للاختبار فقط: ?debug
           ],
         },
         ['again', 'save']

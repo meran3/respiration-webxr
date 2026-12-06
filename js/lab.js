@@ -17,8 +17,6 @@ export const LAYOUT = {
   teacher: new THREE.Vector3(-0.88, 0, -2.7),
 };
 
-}
-
 function checkerTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 128;

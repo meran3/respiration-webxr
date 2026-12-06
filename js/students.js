@@ -1,12 +1,18 @@
 // الطالبان في مشهد «خطآن في المحطة» (اللقطة 1-2):
 // طالب يشد الغشاء المطاطي بعنف، وطالب آخر يهز الأنبوب الزجاجي فوق حافة الطاولة.
 // يقفان خلف طاولة الجزيرة مقابل المتعلم، ويده اليمنى تمسك الأداة بمعكوس حركي لذراعين (two-bone IK)
-// لأن المجسم لا يملك مقطعاً لهذه الحركة. المجسم: "Saudi boy in a thobe" — allamo2018 — CC BY 4.0 (نفس طالب تجربة تركيب الذرة).
+// لأن المجسم لا يملك مقاطع حركة. المجسم: CHR-0124 «طالب سعودي بثوب» من مكتبة أصول الأمد.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 
-const FILE = 'assets/characters/student_boy_thobe.glb';
+const FILE = 'assets/characters/CHR-0124_saudi_boy_thobe.glb';
+// أسماء عظام هيكل المجسم
+const RIG = {
+  right: ['upperarm_r', 'lowerarm_r', 'hand_r'],
+  left: ['upperarm_l', 'lowerarm_l', 'hand_l'],
+  leftRest: 'thigh_l', // اليد اليسرى تتدلى بجانب الفخذ
+};
 const HEIGHT = 1.55; // طالب في المرحلة المتوسطة
 
 const _a = new THREE.Vector3();
@@ -48,7 +54,7 @@ function solveArm(upper, lower, hand, target, pole) {
 }
 
 class Student {
-  constructor(src, clip, position, getTarget) {
+  constructor(src, position, getTarget) {
     this.root = cloneSkinned(src);
     this.root.traverse((o) => {
       if (o.isSkinnedMesh) o.frustumCulled = false;
@@ -58,29 +64,27 @@ class Student {
     this.wrap.position.copy(position);
     this.wrap.lookAt(position.x, 0, position.z + 1); // يواجه المتعلم عبر الطاولة
     this.getTarget = getTarget;
-    // وقفة ثابتة من أول إطار في مقطع المجسم (وإلا تظهر وضعية T)
-    this.mixer = new THREE.AnimationMixer(this.root);
-    if (clip) {
-      this.action = this.mixer.clipAction(clip);
-      this.action.play();
-    }
     const bone = (n) => this.root.getObjectByName(n);
-    this.upper = bone('mixamorigRightArm');
-    this.lower = bone('mixamorigRightForeArm');
-    this.hand = bone('mixamorigRightHand');
-    this.pole = new THREE.Vector3(0.6, -0.8, -0.3); // المرفق للخارج ولأسفل
+    this.right = RIG.right.map(bone);
+    this.left = RIG.left.map(bone);
+    this.leftRest = bone(RIG.leftRest);
+    // وضعية الربط محفوظة ويُعاد إليها كل إطار قبل حساب الذراعين، فلا تتراكم الدورانات
+    this.bones = [...this.right, ...this.left].filter(Boolean);
+    this.bind = this.bones.map((b) => b.quaternion.clone());
+    this.poleRight = new THREE.Vector3(0.6, -0.8, -0.3); // المرفق للخارج ولأسفل
+    this.poleLeft = new THREE.Vector3(-0.3, 0, -1); // المرفق للخلف واليد بجانب الجسم
   }
 
   update() {
     if (!this.wrap.visible) return;
-    if (this.action) {
-      this.action.time = 0;
-      this.mixer.update(0);
-    }
-    if (!this.upper || !this.lower || !this.hand) return;
+    this.bones.forEach((b, i) => b.quaternion.copy(this.bind[i]));
     this.wrap.updateMatrixWorld(true);
-    const pole = this.pole.clone().applyQuaternion(this.wrap.getWorldQuaternion(new THREE.Quaternion()));
-    solveArm(this.upper, this.lower, this.hand, this.getTarget(), pole);
+    const q = this.wrap.getWorldQuaternion(new THREE.Quaternion());
+    if (this.left.every(Boolean) && this.leftRest) {
+      const rest = this.leftRest.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0.12, -0.12, 0.02).applyQuaternion(q));
+      solveArm(...this.left, rest, this.poleLeft.clone().applyQuaternion(q));
+    }
+    if (this.right.every(Boolean)) solveArm(...this.right, this.getTarget(), this.poleRight.clone().applyQuaternion(q));
   }
 }
 
@@ -94,9 +98,8 @@ export class ErrorStudents {
         const src = gltf.scene;
         const size = new THREE.Box3().setFromObject(src).getSize(new THREE.Vector3());
         src.scale.setScalar(HEIGHT / size.y);
-        const clip = gltf.animations[0];
         for (const [pos, target] of [[yankerAt, yankTarget], [shakerAt, shakeTarget]]) {
-          const s = new Student(src, clip, pos, target);
+          const s = new Student(src, pos, target);
           s.wrap.visible = this.visible;
           scene.add(s.wrap);
           this.list.push(s);

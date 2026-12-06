@@ -17,13 +17,6 @@ export const LAYOUT = {
   teacher: new THREE.Vector3(-0.88, 0, -2.7),
 };
 
-async function exists(url) {
-  try {
-    const r = await fetch(url, { method: 'HEAD' });
-    return r.ok && !(r.headers.get('content-type') || '').includes('text/html');
-  } catch {
-    return false;
-  }
 }
 
 function checkerTexture() {
@@ -187,20 +180,39 @@ export class Lab {
     this.root.add(g);
   }
 
-  async tryLoadModels() {
-    const loader = new GLTFLoader();
-    if (await exists(CONFIG.TEACHER_GLB)) {
-      loader.load(CONFIG.TEACHER_GLB, (gltf) => {
+  /** المعلم CHR-0116 بحركتي الوقوف والكلام؛ يبقى المعلم المؤقت فقط إن تعذر تحميل الملف */
+  tryLoadModels() {
+    new GLTFLoader().load(
+      CONFIG.TEACHER_GLB,
+      (gltf) => {
         const m = gltf.scene;
         m.position.copy(this.teacher.position);
         m.quaternion.copy(this.teacher.quaternion);
+        m.traverse((o) => {
+          if (o.isSkinnedMesh) o.frustumCulled = false; // حدود الشخصية المتحركة لا تُحسب مع العظام فتختفي أحياناً عند الحواف
+        });
         const tag = this.teacher.children.find((c) => c.isSprite);
         this.root.remove(this.teacher);
         this.teacher = m;
         if (tag) m.add(tag);
         this.root.add(m);
-      });
-    }
+        this.mixer = new THREE.AnimationMixer(m);
+        this.clips = gltf.animations;
+        this.playClip(CONFIG.TEACHER_IDLE);
+      },
+      undefined,
+      (e) => console.warn('[teacher]', e)
+    );
+  }
+
+  playClip(name) {
+    const clip = this.clips?.find((c) => c.name === name);
+    if (!clip || this.currentClip === name) return;
+    const action = this.mixer.clipAction(clip);
+    action.reset().fadeIn(0.3).play();
+    this.currentAction?.fadeOut(0.3);
+    this.currentAction = action;
+    this.currentClip = name;
   }
 
   setErrorMode(on) {
@@ -211,6 +223,10 @@ export class Lab {
     this.t += dt;
     const head = this.teacher.userData.head;
     if (head) head.rotation.x = this.talking ? Math.sin(this.t * 9) * 0.04 : 0;
+    if (this.mixer) {
+      this.playClip(this.talking ? CONFIG.TEACHER_TALK : CONFIG.TEACHER_IDLE);
+      this.mixer.update(dt);
+    }
     this.guide.talking = this.narrating;
     this.guide.update(dt, this.t, eye);
     if (this.errorProps.group.visible) {

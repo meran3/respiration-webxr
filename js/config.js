@@ -11,8 +11,10 @@ export const CONFIG = {
   // ملفات الصوت: audio/<shot-id>.mp3 — إن لم يوجد الملف تظهر النصوص فقط.
   AUDIO_DIR: 'audio/',
 
-  // مجسم المعلم الاختياري: إن وُجد الملف يحل محل المعلم المبني بالكود.
-  TEACHER_GLB: 'assets/teacher.glb',
+  // معلم العلوم: الشخصية CHR-0116 «رجل سعودي 19» من مكتبة أصول الأمد (نفس معلم تجربة تركيب الذرة والنظائر).
+  TEACHER_GLB: 'assets/characters/CHR-0116_saudi_m19.glb',
+  TEACHER_IDLE: 'idle',
+  TEACHER_TALK: 'talk',
 
   // التلميح في "اكتشف خطأين" بعد هذه الثواني (من ملاحظة المخرج).
   FIND_ERRORS_HINT_SECONDS: 6,

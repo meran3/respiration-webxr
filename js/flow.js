@@ -123,7 +123,7 @@ export class Flow {
           'ستبني فهمك لعملية التنفس بنموذج صدر الإنسان: تسحب الغشاء وتضغط القارورة وتلاحظ ما يحدث للبالونات.',
           'المدة قرابة 11 دقيقة. استعمل الشعاع والزناد في النظارة، أو الفأرة في المتصفح.',
         ],
-        note: 'حقوق النماذج: أسطوانة الغاز — Alexander Troianovskyi، والمجهر — VeeRuby Technologies (CC BY 4.0، بتعديل الخامات). بقية النماذج CC0.',
+        note: 'حقوق النماذج: الطالب — allamo2018، وأسطوانة الغاز — Alexander Troianovskyi، والمجهر — VeeRuby Technologies (CC BY 4.0، مع تعديل). بقية النماذج CC0 أو من مكتبة الأمد.',
         buttons: [{ id: 'start', label: 'ابدأ التجربة', kind: 'action' }],
       },
       ['start']
@@ -265,11 +265,13 @@ export class Flow {
 
   // ---------- اكتشف خطأين (IP-03) ----------
   async findErrors(scene, shot, cfg, item) {
+    this.model.group.position.copy(LAYOUT.modelError); // النموذج عند الطالب الذي يشد الغشاء
     this.lab.setErrorMode(true);
     this.model.yank = true;
+    const st = this.lab.students?.list || [];
     const groups = {
-      membrane: [...this.model.parts.membrane, this.lab.yankHand],
-      tube: this.lab.errorTargets.tube,
+      membrane: [...this.model.parts.membrane, this.lab.yankHand, ...(st[0] ? [st[0].wrap] : [])],
+      tube: [...this.lab.errorTargets.tube, ...(st[1] ? [st[1].wrap] : [])],
       string: this.lab.errorTargets.string,
       band: this.lab.errorTargets.band,
     };
@@ -339,6 +341,7 @@ export class Flow {
     for (const m of marks) this.lab.root.remove(m);
     this.lab.setErrorMode(false);
     this.model.yank = false;
+    this.model.group.position.copy(LAYOUT.model);
   }
 
   // ---------- افحص الأدوات (IP-04) ----------

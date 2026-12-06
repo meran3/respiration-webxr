@@ -13,12 +13,16 @@ const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, rough
 // الأدوات على الطاولة على بعد ~0.75 م من العين حتى لا تخرج من أسفل مجال النظر (تحقق بالإسقاط: كلها داخل 92% من الشاشة بعرض 16:9).
 export const LAYOUT = {
   tableTop: 0.9,
-  model: new THREE.Vector3(-0.2, 0.9, -0.9),
+  model: new THREE.Vector3(-0.2, 0.9 + CONFIG.MODEL_RAISE, -0.9),
   human: new THREE.Vector3(-0.62, 0.94, -1.05),
   screen: new THREE.Vector3(0, 2.05, -4.367),
   teacher: new THREE.Vector3(-1.7, 0, -3.6), // بجانب السبورة كما يقف المعلم في الصف
   eye: new THREE.Vector3(0.05, 1.6, -0.15),
-  errorTube: new THREE.Vector3(-0.62, 0.9, -0.9),
+  // مشهد «خطآن في المحطة»: النموذج والأنبوب ينتقلان إلى الجهة البعيدة من الطاولة حيث يقف الطالبان
+  modelError: new THREE.Vector3(-0.2, 0.9 + CONFIG.MODEL_RAISE, -1.22),
+  errorTube: new THREE.Vector3(0.42, 0.9, -1.3),
+  yanker: new THREE.Vector3(-0.06, 0, -1.86),
+  shaker: new THREE.Vector3(0.58, 0, -1.86),
 };
 
 function checkerTexture() {
@@ -153,6 +157,7 @@ export class Lab {
     hand.scale.set(1.2, 0.8, 1);
     hand.position.set(0, 0.17, 0);
     tubeGroup.add(hand);
+    this.tubeHand = hand; // تُخفى حين يُحمَّل الطالب الحقيقي
     tubeGroup.position.set(LAYOUT.errorTube.x, y + 0.01, LAYOUT.errorTube.z);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.1), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.y = 0.1;
@@ -162,13 +167,13 @@ export class Lab {
 
     // المشتت 1: خيط
     const string = new THREE.Mesh(new THREE.TorusKnotGeometry(0.025, 0.003, 60, 6, 2, 5), std(0xfff2c2));
-    string.position.set(0.12, y + 0.01, -0.95);
+    string.position.set(0.12, y + 0.01, -1.05);
     string.rotation.x = Math.PI / 2;
     g.add(string);
     // المشتت 2: رباط مطاطي احتياطي
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 8, 30), std(0x2d6a3e));
     band.rotation.x = Math.PI / 2;
-    band.position.set(0.28, y + 0.005, -0.98);
+    band.position.set(0.8, y + 0.005, -1.1);
     g.add(band);
     // يد تشد الغشاء بعنف (تظهر تحت النموذج)
     const yankHand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 14, 10), std(0xc89a74));
@@ -219,6 +224,7 @@ export class Lab {
 
   setErrorMode(on) {
     this.errorProps.group.visible = on;
+    this.students?.setVisible(on);
   }
 
   update(dt, modelYankPos, eye) {

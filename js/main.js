@@ -9,6 +9,7 @@ import { Input, panelHandler } from './input.js';
 import { createScorer } from './scoring.js';
 import { Flow } from './flow.js';
 import { Locomotion } from './locomotion.js';
+import { ErrorStudents } from './students.js';
 
 const status = document.getElementById('status');
 const setStatus = (t) => status && (status.textContent = t);
@@ -43,6 +44,20 @@ async function main() {
   const model = new ChestModel();
   model.group.position.copy(LAYOUT.model);
   scene.add(model.group);
+  // الطالبان في مشهد «خطآن في المحطة»: يد الأول على مقبض الغشاء، ويد الثاني على الأنبوب الزجاجي
+  const _kv = new THREE.Vector3();
+  const _tv = new THREE.Vector3();
+  lab.students = new ErrorStudents(scene, {
+    yankerAt: LAYOUT.yanker,
+    shakerAt: LAYOUT.shaker,
+    yankTarget: () => model.knob.getWorldPosition(_kv),
+    shakeTarget: () => lab.shakeTube.localToWorld(_tv.set(0, 0.17, 0)),
+    onReady: () => {
+      lab.yankHand.visible = false;
+      lab.tubeHand.visible = false;
+    },
+  });
+
   const human = new HumanChest();
   human.group.position.copy(LAYOUT.human);
   human.group.lookAt(LAYOUT.eye.x, LAYOUT.human.y, LAYOUT.eye.z);
@@ -85,6 +100,7 @@ async function main() {
     t += dt;
     (renderer.xr.isPresenting ? renderer.xr.getCamera() : camera).getWorldPosition(eye);
     lab.update(dt, yankPos, eye);
+    lab.students.update();
     input.update();
     loco.update(dt);
     renderer.render(scene, camera);

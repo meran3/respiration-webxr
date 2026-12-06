@@ -18,7 +18,7 @@ function makeEnv() {
   );
   const panel = { content: null, onButton: null, set(c) { this.content = c; }, update() {} };
   const model = {
-    parts, flags: {}, yank: false,
+    parts, flags: {}, yank: false, group: { position: new Vector3() },
     resetFlags() { this.flags = { pulled: false, pushed: false, squeezed: false, released: false }; },
     clearHighlights() {}, clearLabels() {}, highlight() {}, attachLabel() {}, animate() {}, beginDrag: () => () => {}, endDrag() {},
     worldAnchor: () => new Vector3(),

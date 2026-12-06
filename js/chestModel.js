@@ -124,9 +124,25 @@ export class ChestModel {
     const bottom = cylinderBetween(new THREE.Vector3(L, 0.24, 0), new THREE.Vector3(Rt, 0.24, 0), 0.0048, waterMat);
     bottom.position.y = 0.232;
     g.add(this.add('glassTube', bottom));
-    const stand = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.24, 0.02), mat(0x8a6a4a));
-    stand.position.set(0.155, 0.12, -0.012);
+    // الحامل: قاعدة على الطاولة، وعمود، وحلقة تمسك القارورة فيبقى الغشاء معلقاً فوق الطاولة
+    const RL = CONFIG.MODEL_RAISE / CONFIG.MODEL_SCALE;
+    const metal = mat(0x9aa2ab, { metalness: 0.8, roughness: 0.3 });
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.24 + RL, 0.02), mat(0x8a6a4a));
+    stand.position.set(0.155, (0.24 - RL) / 2, -0.012);
     g.add(stand);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.1), mat(0x2c3036, { roughness: 0.6 }));
+    base.position.set(0.03, -RL + 0.006, -0.13);
+    g.add(base);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.26 + RL, 12), metal);
+    rod.position.set(-0.03, (0.26 - RL) / 2, -0.15);
+    g.add(rod);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.006, 0.004, 8, 40), metal);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.17;
+    g.add(ring);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.15 - R), metal);
+    arm.position.set(-0.03, 0.17, -(0.15 + R) / 2);
+    g.add(arm);
 
     // الغشاء المطاطي (يمثل الحجاب الحاجز)
     const mPts = [];

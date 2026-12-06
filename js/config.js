@@ -21,6 +21,8 @@ export const CONFIG = {
 
   // تكبير نموذج الصدر على الطاولة ليسهل التعامل معه في النظارة.
   MODEL_SCALE: 1.5,
+  // النموذج مرفوع على حامل حتى يتدلى الغشاء فوق الطاولة ويمكن سحبه لأسفل (بالمتر)
+  MODEL_RAISE: 0.13,
 
   DEBUG: new URLSearchParams(location.search).has('debug'),
 };
